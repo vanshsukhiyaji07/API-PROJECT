@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System - Cyberpunk</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-neon: #00ffff;
+            --secondary-neon: #ff0080;
+            --accent-neon: #ffff00;
+            --success-neon: #00ff00;
+            --warning-neon: #ff8000;
+            --danger-neon: #ff0040;
+            --dark-bg: #0a0a0a;
+            --darker-bg: #050505;
+            --card-bg: rgba(15, 15, 15, 0.95);
+            --border-glow: rgba(0, 255, 255, 0.3);
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --text-muted: #808080;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-morphism {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-light);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--glass-bg) !important;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .navbar-brand i {
+            color: #ff6b6b;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: transparent;
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            animation: slideInDown 1s ease-out;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-section .lead {
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: slideInUp 1s ease-out 0.2s both;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-buttons {
+            animation: fadeIn 1s ease-out 0.4s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .btn-hero {
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            margin: 0 10px;
+        }
+
+        .btn-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-hero:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary-hero {
+            background: var(--primary-gradient);
+            border: none;
+            color: white;
+        }
+
+        .btn-primary-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+
+        .btn-outline-hero {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-outline-hero:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+            transform: translateY(-3px);
+            color: white;
+        }
+
+        /* Feature Cards */
+        .feature-section {
+            padding: 80px 0;
+        }
+
+        .feature-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .feature-card h5 {
+            color: white;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        .feature-card:nth-child(1) i { background: var(--danger-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .feature-card:nth-child(2) i { background: var(--warning-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .feature-card:nth-child(3) i { background: var(--success-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* API Documentation Section */
+        .api-section {
+            padding: 80px 0;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .section-title {
+            color: white;
+            font-weight: 800;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .api-info {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: white;
+        }
+
+        .api-endpoint {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .api-endpoint:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow-light);
+        }
+
+        .api-endpoint strong {
+            color: #ff6b6b;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .api-endpoint p {
+            color: rgba(255, 255, 255, 0.8);
+            margin: 0.5rem 0 0 0;
+        }
+
+        .endpoint-category {
+            margin-bottom: 3rem;
+        }
+
+        .endpoint-category h3 {
+            color: white;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .endpoint-category:nth-child(1) h3 { color: #ff6b6b; }
+        .endpoint-category:nth-child(2) h3 { color: #43e97b; }
+        .endpoint-category:nth-child(3) h3 { color: #4facfe; }
+
+        /* Footer */
+        .footer {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--glass-border);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: particleFloat 8s linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-section .lead {
+                font-size: 1.1rem;
+            }
+            
+            .btn-hero {
+                display: block;
+                margin: 10px auto;
+                max-width: 250px;
+            }
+            
+            .feature-card {
+                margin-bottom: 2rem;
+            }
+        }
+
+        /* Animation delays */
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <!-- Particles -->
+    <div class="particles">
+        <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+        <div class="particle" style="left: 40%; animation-delay: 6s;"></div>
+        <div class="particle" style="left: 50%; animation-delay: 1s;"></div>
+        <div class="particle" style="left: 60%; animation-delay: 3s;"></div>
+        <div class="particle" style="left: 70%; animation-delay: 5s;"></div>
+        <div class="particle" style="left: 80%; animation-delay: 7s;"></div>
+        <div class="particle" style="left: 90%; animation-delay: 0.5s;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-users-cog"></i> Admin Portal
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1>Admin Manager Employee Portal</h1>
+            <p class="lead">A comprehensive Node.js application for managing Admin, Manager, and Employee roles with authentication, authorization, and complete CRUD operations.</p>
+            <div class="hero-buttons">
+                <a href="/login" class="btn btn-hero btn-primary-hero">
+                    <i class="fas fa-sign-in-alt me-2"></i>Login to Dashboard
+                </a>
+                <a href="#api-endpoints" class="btn btn-hero btn-outline-hero">
+                    <i class="fas fa-code me-2"></i>View API Documentation
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Cards -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <i class="fas fa-user-shield"></i>
+                        <h5>Admin Panel</h5>
+                        <p>Complete admin control with manager and employee management capabilities, system monitoring, and comprehensive oversight.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <i class="fas fa-user-tie"></i>
+                        <h5>Manager Dashboard</h5>
+                        <p>Manager interface for employee management and team oversight with performance tracking and reporting tools.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <i class="fas fa-user"></i>
+                        <h5>Employee Portal</h5>
+                        <p>Employee dashboard with profile management, secure access, and personalized workspace for daily tasks.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- API Endpoints -->
+    <section class="api-section" id="api-endpoints">
+        <div class="container">
+            <h2 class="section-title">Complete API Documentation</h2>
+            <div class="api-info">
+                <i class="fas fa-info-circle fa-2x mb-3"></i>
+                <strong>Authentication:</strong> All protected routes require JWT token in Authorization header or valid session.
+                <br><strong>Base URL:</strong> <code>http://localhost:3000</code>
+            </div>
+            
+            <!-- Admin Endpoints -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="endpoint-category">
+                        <h3><i class="fas fa-crown me-2"></i>Admin Endpoints</h3>
+                        
+                        <div class="api-endpoint">
+                            <strong>POST /api/admin/register</strong>
+                            <p>Admin Registration (Username, Email, Phone, Password, Image)</p>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <strong>POST /api/admin/login</strong>
+                            <p>Admin Login (Username or Email & Password)</p>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <strong>GET /api/admin/profile</strong>
+                            <p>Show Admin Profile (Admin Token Required)</p>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <strong>PUT /api/admin/change-password</strong>
+                            <p>Change Password (Admin Token Required)</p>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <strong>PUT /api/admin/update-profile</strong>
+                            <p>Update Admin Profile (Username, Email, Name, Phone, Image) - Admin Token Required</p>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <strong>GET /api/admin/dashboard</strong>
+                            <p>Admin Dashboard View (Session/Token Required)</p>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <strong>PUT /api/admin/manager/:id/update</strong>
+                            <p>Update Manager Data (All Fields, Image) - Admin Token Required</p>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <strong>PUT /api/admin/employee/:id/update</strong>
+                            <p>Update Employee Data (All Fields, Manager Assignment, Image) - Admin Token Required</p>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <strong>POST /api/admin/forgot-password</strong>
+                            <p>Forgot Password (No Token Required)</p>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <strong>POST /api/admin/add-manager</strong>
+                            <p>Add Manager (Admin Token Required) - Sends Email</p>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <strong>GET /api/admin/managers</strong>
+                            <p>View All Managers (Admin Token Required)</p>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <strong>PUT /api/admin/manager/:id/toggle-status</strong>
+                            <p>Activate/Deactivate Manager (Admin Token Required)</p>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <strong>GET /api/admin/employees</strong>
+                            <p>View All Employees (Admin Token Required)</p>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <strong>PUT /api/admin/employee/:id/toggle-status</strong>
+                            <p>Activate/Deactivate Employee (Admin Token Required)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manager Endpoints -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="endpoint-category">
+                        <h3><i class="fas fa-user-tie me-2"></i>Manager Endpoints</h3>
+                        
+                        <div class="api-endpoint">
+                            <strong>POST /api/manager/login</strong>
+                            <p>Manager Login</p>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <strong>GET /api/manager/profile</strong>
+                            <p>Show Manager Profile (Manager Token Required)</p>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <strong>PUT /api/manager/change-password</strong>
+                            <p>Change Password (Manager Token Required)</p>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <strong>PUT /api/manager/update-profile</strong>
+                            <p>Update Manager Profile (Username, Email, Name, Phone, Department, Image) - Manager Token Required</p>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <strong>GET /api/manager/dashboard</strong>
+                            <p>Manager Dashboard View (Session/Token Required)</p>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <strong>PUT /api/manager/employee/:id/update</strong>
+                            <p>Update Employee Data (All Fields, Salary, Position) - Manager Token Required</p>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <strong>POST /api/manager/forgot-password</strong>
+                            <p>Forgot Password (No Token Required)</p>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <strong>POST /api/manager/add-employee</strong>
+                            <p>Add Employee (Manager Token Required) - Sends Email</p>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <strong>GET /api/manager/employees</strong>
+                            <p>View All Employees under Manager (Manager Token Required)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Employee Endpoints -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="endpoint-category">
+                        <h3><i class="fas fa-user me-2"></i>Employee Endpoints</h3>
+                        
+                        <div class="api-endpoint">
+                            <strong>POST /api/employee/login</strong>
+                            <p>Employee Login</p>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <strong>GET /api/employee/profile</strong>
+                            <p>Show Employee Profile (Employee Token Required)</p>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <strong>PUT /api/employee/change-password</strong>
+                            <p>Change Password (Employee Token Required)</p>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <strong>PUT /api/employee/update-profile</strong>
+                            <p>Update Employee Profile (Username, Email, Name, Phone, Address, Image) - Employee Token Required</p>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <strong>GET /api/employee/dashboard</strong>
+                            <p>Employee Dashboard View (Session/Token Required)</p>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <strong>POST /api/employee/forgot-password</strong>
+                            <p>Forgot Password (No Token Required)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Admin Manager Employee Portal. Built with Node.js, Express.js, MongoDB, and JWT.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.15)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.1)';
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all feature cards and API endpoints
+        document.querySelectorAll('.feature-card, .api-endpoint').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

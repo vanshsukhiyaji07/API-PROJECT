@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-neon: #00ffff;
+            --secondary-neon: #ff0080;
+            --accent-neon: #ffff00;
+            --success-neon: #00ff00;
+            --warning-neon: #ff8000;
+            --danger-neon: #ff0040;
+            --dark-bg: #0a0a0a;
+            --darker-bg: #050505;
+            --card-bg: rgba(15, 15, 15, 0.95);
+            --border-glow: rgba(0, 255, 255, 0.3);
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --text-muted: #808080;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-bg);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            color: var(--text-primary);
+        }
+
+        /* Enhanced Animated Grid Background */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.15) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.15) 1px, transparent 1px),
+                linear-gradient(rgba(255, 0, 128, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 128, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px, 50px 50px, 25px 25px, 25px 25px;
+            animation: gridMove 20s linear infinite, gridPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        @keyframes gridPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        /* Enhanced Neon Orbs */
+        .neon-orbs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(2px);
+            animation: orbFloat 20s ease-in-out infinite;
+        }
+
+        .orb:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--primary-neon) 0%, rgba(0, 255, 255, 0.3) 30%, transparent 70%);
+            top: -10%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+
+        .orb:nth-child(2) {
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, var(--secondary-neon) 0%, rgba(255, 0, 128, 0.3) 30%, transparent 70%);
+            top: 70%;
+            right: -10%;
+            animation-delay: -7s;
+        }
+
+        .orb:nth-child(3) {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, var(--accent-neon) 0%, rgba(255, 255, 0, 0.2) 30%, transparent 70%);
+            bottom: 10%;
+            left: 60%;
+            animation-delay: -14s;
+        }
+
+        .orb:nth-child(4) {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, var(--success-neon) 0%, rgba(0, 255, 0, 0.2) 30%, transparent 70%);
+            top: 30%;
+            right: 70%;
+            animation-delay: -3s;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translateY(0px) translateX(0px) scale(1); }
+            25% { transform: translateY(-40px) translateX(30px) scale(1.1); }
+            50% { transform: translateY(-80px) translateX(-20px) scale(0.9); }
+            75% { transform: translateY(-40px) translateX(-40px) scale(1.05); }
+        }
+
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            box-shadow: 
+                0 0 40px rgba(0, 255, 255, 0.3),
+                0 0 80px rgba(255, 0, 128, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            padding: 3rem;
+            width: 100%;
+            max-width: 480px;
+            animation: cardGlow 4s ease-in-out infinite alternate;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes cardGlow {
+            0% { box-shadow: 0 0 30px rgba(0, 255, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1); }
+            100% { box-shadow: 0 0 50px rgba(0, 255, 255, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, var(--primary-neon), var(--secondary-neon));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--dark-bg);
+            font-size: 2rem;
+            font-family: 'Orbitron', monospace;
+            font-weight: 800;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+            animation: logoSpin 10s linear infinite;
+        }
+
+        @keyframes logoSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .login-header h1 {
+            color: var(--text-primary);
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 10px var(--primary-neon);
+            letter-spacing: 2px;
+        }
+
+        .login-header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .role-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .role-option {
+            padding: 1rem;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(0, 255, 255, 0.05);
+            color: var(--text-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .role-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .role-option:hover::before {
+            left: 100%;
+        }
+
+        .role-option:hover {
+            border-color: var(--primary-neon);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 255, 255, 0.3);
+            background: rgba(0, 255, 255, 0.1);
+        }
+
+        .role-option.active {
+            border-color: var(--primary-neon);
+            background: rgba(0, 255, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .role-option i {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            display: block;
+            color: var(--primary-neon);
+        }
+
+        .role-option span {
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-floating {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-control {
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 1rem;
+            transition: all 0.3s ease;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .form-control:focus {
+            background: rgba(0, 0, 0, 0.8);
+            border-color: var(--primary-neon);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+            color: var(--text-primary);
+        }
+
+        .form-control::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-floating label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .btn-login {
+            background: linear-gradient(45deg, var(--primary-neon), var(--secondary-neon));
+            border: none;
+            border-radius: 10px;
+            padding: 1rem;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--dark-bg);
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Orbitron', monospace;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-login::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-login:hover::before {
+            left: 100%;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .alert {
+            background: rgba(255, 0, 64, 0.1);
+            border: 1px solid rgba(255, 0, 64, 0.3);
+            border-radius: 10px;
+            color: var(--danger-neon);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .back-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .back-link:hover {
+            color: var(--primary-neon);
+            text-shadow: 0 0 10px var(--primary-neon);
+            transform: translateX(-5px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .login-container {
+                padding: 1rem;
+            }
+            .login-card {
+                padding: 2rem;
+            }
+            .role-selector {
+                grid-template-columns: 1fr;
+            }
+            .orb {
+                display: none;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+        }
+
+        .loading.active {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Grid Background -->
+    <div class="grid-bg"></div>
+    
+    <!-- Neon Orbs -->
+    <div class="neon-orbs">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+    
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h1>SECURE ACCESS</h1>
+                <p>Authentication Portal</p>
+            </div>
+
+            <% if (error) { %>
+                <div class="alert" role="alert">
+                    <i class="fas fa-exclamation-triangle me-2"></i><%= error %>
+                </div>
+            <% } %>
+
+            <form method="POST" action="/login">
+                <div class="form-floating">
+                    <input type="text" class="form-control" id="username" name="username" placeholder="Enter username or email" required>
+                    <label for="username">Username or Email</label>
+                </div>
+
+                <div class="form-floating">
+                    <input type="password" class="form-control" id="password" name="password" placeholder="Enter password" required>
+                    <label for="password">Password</label>
+                </div>
+
+                <div class="role-selector">
+                    <div class="role-option" data-role="admin">
+                        <i class="fas fa-crown"></i>
+                        <span>Admin</span>
+                        <input type="radio" name="role" value="admin" required style="display: none;">
+                    </div>
+                    <div class="role-option" data-role="manager">
+                        <i class="fas fa-user-tie"></i>
+                        <span>Manager</span>
+                        <input type="radio" name="role" value="manager" required style="display: none;">
+                    </div>
+                    <div class="role-option" data-role="employee">
+                        <i class="fas fa-user"></i>
+                        <span>Employee</span>
+                        <input type="radio" name="role" value="employee" required style="display: none;">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-sign-in-alt me-2"></i>AUTHENTICATE
+                </button>
+            </form>
+
+            <div class="text-center mt-4">
+                <a href="/" class="back-link">
+                    <i class="fas fa-home me-2"></i>Return to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Enhanced role selection functionality with cyberpunk effects
+        document.querySelectorAll('.role-option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove active class from all options
+                document.querySelectorAll('.role-option').forEach(opt => {
+                    opt.classList.remove('active');
+                    opt.style.transform = '';
+                });
+                
+                // Add active class to clicked option
+                this.classList.add('active');
+                
+                // Check the corresponding radio button
+                const radioButton = this.querySelector('input[type="radio"]');
+                if (radioButton) {
+                    radioButton.checked = true;
+                }
+                
+                // Enhanced cyberpunk effect with sound simulation
+                this.style.animation = 'none';
+                this.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    this.style.animation = '';
+                    this.style.transform = 'translateY(-2px)';
+                }, 100);
+                
+                // Add ripple effect
+                const ripple = document.createElement('div');
+                ripple.style.cssText = `
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(0, 255, 255, 0.6);
+                    transform: scale(0);
+                    animation: ripple 0.6s linear;
+                    pointer-events: none;
+                    left: 50%;
+                    top: 50%;
+                    width: 20px;
+                    height: 20px;
+                    margin-left: -10px;
+                    margin-top: -10px;
+                `;
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Enhanced form submission with loading animation and validation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const submitBtn = document.querySelector('.btn-login');
+            const originalText = submitBtn.innerHTML;
+            const username = document.getElementById('username');
+            const password = document.getElementById('password');
+            
+            // Enhanced validation
+            let isValid = true;
+            
+            // Check username
+            if (username.value.trim() === '') {
+                username.style.borderColor = 'var(--danger-neon)';
+                username.style.boxShadow = '0 0 15px rgba(255, 0, 64, 0.5)';
+                isValid = false;
+            }
+            
+            // Check password
+            if (password.value.trim() === '') {
+                password.style.borderColor = 'var(--danger-neon)';
+                password.style.boxShadow = '0 0 15px rgba(255, 0, 64, 0.5)';
+                isValid = false;
+            }
+            
+            // Check if a role is selected
+            const selectedRole = document.querySelector('input[name="role"]:checked');
+            if (!selectedRole) {
+                e.preventDefault();
+                showNotification('Please select a role before authenticating.', 'error');
+                return;
+            }
+            
+            if (!isValid) {
+                e.preventDefault();
+                showNotification('Please fill in all required fields.', 'error');
+                return;
+            }
+            
+            // Show enhanced loading animation
+            submitBtn.innerHTML = `
+                <div class="d-flex align-items-center justify-content-center">
+                    <div class="loading active me-2"></div>
+                    <span>AUTHENTICATING...</span>
+                </div>
+            `;
+            submitBtn.disabled = true;
+            submitBtn.style.background = 'linear-gradient(45deg, #666, #999)';
+            
+            // Add loading effect to card
+            document.querySelector('.login-card').style.opacity = '0.8';
+            
+            // Reset after 10 seconds if form doesn't submit (fallback)
+            setTimeout(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                submitBtn.style.background = '';
+                document.querySelector('.login-card').style.opacity = '1';
+            }, 10000);
+        });
+
+        // Enhanced form validation with real-time feedback
+        const inputs = document.querySelectorAll('.form-control');
+        inputs.forEach(input => {
+            // Real-time validation on input
+            input.addEventListener('input', function() {
+                if (this.value.trim() !== '') {
+                    this.style.borderColor = 'var(--success-neon)';
+                    this.style.boxShadow = '0 0 15px rgba(0, 255, 0, 0.3)';
+                } else {
+                    this.style.borderColor = 'rgba(0, 255, 255, 0.3)';
+                    this.style.boxShadow = '';
+                }
+            });
+            
+            input.addEventListener('blur', function() {
+                if (this.value.trim() === '') {
+                    this.style.borderColor = 'var(--danger-neon)';
+                    this.style.boxShadow = '0 0 15px rgba(255, 0, 64, 0.3)';
+                } else {
+                    this.style.borderColor = 'var(--success-neon)';
+                    this.style.boxShadow = '0 0 15px rgba(0, 255, 0, 0.3)';
+                }
+            });
+            
+            input.addEventListener('focus', function() {
+                this.style.borderColor = 'var(--primary-neon)';
+                this.style.boxShadow = '0 0 15px rgba(0, 255, 255, 0.3)';
+            });
+        });
+
+        // Enhanced keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            // Role selection with number keys
+            if (e.key >= '1' && e.key <= '3') {
+                const roleIndex = parseInt(e.key) - 1;
+                const roleOptions = document.querySelectorAll('.role-option');
+                if (roleOptions[roleIndex]) {
+                    roleOptions[roleIndex].click();
+                }
+            }
+            
+            // Enter key to submit form
+            if (e.key === 'Enter' && !e.shiftKey) {
+                const activeElement = document.activeElement;
+                if (activeElement.classList.contains('form-control')) {
+                    document.querySelector('.btn-login').click();
+                }
+            }
+        });
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'error' ? 'exclamation-triangle' : 'info-circle'} me-2"></i>
+                ${message}
+            `;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'error' ? 'rgba(255, 0, 64, 0.9)' : 'rgba(0, 255, 255, 0.9)'};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 10px;
+                z-index: 10000;
+                animation: slideInRight 0.3s ease;
+                backdrop-filter: blur(10px);
+                border: 1px solid ${type === 'error' ? 'var(--danger-neon)' : 'var(--primary-neon)'};
+                box-shadow: 0 0 20px ${type === 'error' ? 'rgba(255, 0, 64, 0.5)' : 'rgba(0, 255, 255, 0.5)'};
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Add particle effects
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.style.cssText = `
+                position: fixed;
+                width: 3px;
+                height: 3px;
+                background: ${Math.random() > 0.5 ? 'var(--primary-neon)' : 'var(--secondary-neon)'};
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: -1;
+                left: ${Math.random() * 100}vw;
+                top: 100vh;
+                animation: particleFloat ${8 + Math.random() * 4}s linear infinite;
+                opacity: ${0.3 + Math.random() * 0.7};
+            `;
+            document.body.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 12000);
+        }
+
+        // Create particles periodically
+        setInterval(createParticle, 1500);
+
+        // Add CSS animations for notifications and particles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes particleFloat {
+                0% {
+                    transform: translateY(0) rotate(0deg);
+                    opacity: 0;
+                }
+                10% {
+                    opacity: 1;
+                }
+                90% {
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(-100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+            
+            @keyframes slideInRight {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOutRight {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+            
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize particles on load
+        window.addEventListener('load', () => {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => createParticle(), i * 300);
+            }
+        });
+    </script>
+</body>
+</html>
